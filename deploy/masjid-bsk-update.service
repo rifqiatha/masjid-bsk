@@ -1,0 +1,10 @@
+[Unit]
+Description=Build and deploy Masjid BSK from GitHub
+Wants=network-online.target
+After=network-online.target docker.service
+Requires=docker.service
+
+[Service]
+Type=oneshot
+ExecStart=/opt/masjid-bsk/update.sh
+TimeoutStartSec=20min
