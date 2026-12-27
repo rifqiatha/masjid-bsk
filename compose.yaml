@@ -1,0 +1,32 @@
+name: masjid-bsk
+services:
+  portal:
+    image: masjid-bsk:${MASJID_RELEASE:-local}
+    build: .
+    init: true
+    restart: unless-stopped
+    read_only: true
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+    ports:
+      - "${MASJID_PUBLISH_IP:-127.0.0.1}:${MASJID_HOST_PORT:-8787}:3000"
+    environment:
+      MASJID_PUBLIC_ORIGIN: "${MASJID_PUBLIC_ORIGIN:?Isi domain HTTPS di konfigurasi server}"
+      MASJID_BOOTSTRAP_TOKEN: "${MASJID_BOOTSTRAP_TOKEN:-}"
+    volumes:
+      - masjid-data:/var/lib/masjid
+    healthcheck:
+      test: ["CMD","node","-e","fetch('http://127.0.0.1:3000/healthz').then(r=>{if(!r.ok)process.exit(1)}).catch(()=>process.exit(1))"]
+      interval: 15s
+      timeout: 5s
+      retries: 3
+      start_period: 10s
+    logging:
+      options:
+        max-size: "10m"
+        max-file: "3"
+volumes:
+  masjid-data:
+    name: masjid-bsk-data

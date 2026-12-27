@@ -1,0 +1,9 @@
+data/
+.runtime/
+.env
+.env.*
+/public/assets/masjid.jpg
+/public/assets/ruang-ibadah.jpg
+/public/assets/suasana.webm
+/public/assets/contoh-naskah.pdf
+/Beranda*.pdf

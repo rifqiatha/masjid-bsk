@@ -1,0 +1,9 @@
+.git
+.runtime
+data
+.env
+.env.*
+docs
+deploy
+node_modules
+Beranda*.pdf
